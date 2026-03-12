@@ -4,26 +4,34 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.miniweather_arellano229842.utilities.WeatherService
 
 class ActivityMain : AppCompatActivity() {
-
-    private lateinit var tvGreeting: TextView
-    private lateinit var tvCity: TextView
-    private lateinit var ivWeather: ImageView
-    private lateinit var tvTemperature: TextView
-    private lateinit var tvWeather: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        tvGreeting = findViewById(R.id.tvGreeting)
-        tvCity = findViewById(R.id.tvCity)
-        ivWeather = findViewById(R.id.ivWeather)
-        tvTemperature = findViewById(R.id.tvTemperature)
-        tvWeather = findViewById(R.id.tvWeather)
+        // Variables declaradas e inicializadas dentro de onCreate
+        val tvGreeting: TextView = findViewById(R.id.tvGreeting)
+        val tvCity: TextView = findViewById(R.id.tvCity)
+        val ivWeather: ImageView = findViewById(R.id.ivWeather)
+        val tvTemperature: TextView = findViewById(R.id.tvTemperature)
+        val tvWeather: TextView = findViewById(R.id.tvWeather)
 
-        // (Opcional) valores por defecto, por si quieres probar
+        val ws = WeatherService()
+        val cities = ws.getCities()
+        tvCity.text = cities[0]
+        val weather = ws.getWeather(city = cities[0])
+        tvTemperature.text = "${Wweather.temperature}"
+
+        when(Wweather.weatherType){
+            "snowy" -> weatherType
+        }
+
+
+
+        // Valores iniciales
         tvGreeting.text = "Hola"
         tvCity.text = "Hermosillo"
         tvTemperature.text = "30°"
